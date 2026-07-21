@@ -13,6 +13,7 @@ class BlockType(str, Enum):
     CHART_TITLE = "chart_title"
     CHART_X_AXIS = "chart_x_axis"
     CHART_Y_AXIS = "chart_y_axis"
+    PDF_TEXT = "pdf_text"
 
 
 class DocumentMetadata(BaseModel):

@@ -77,12 +77,12 @@ class TranslationPipeline:
         if not document.blocks:
             return document
 
-        is_docx = TranslationBatcher.is_docx_style(document)
-        batch_size = self._settings.docx_batch_size if is_docx else self._settings.spreadsheet_batch_size
+        use_paragraph_context = TranslationBatcher.uses_paragraph_context(document)
+        batch_size = self._settings.docx_batch_size if use_paragraph_context else self._settings.spreadsheet_batch_size
         batches = TranslationBatcher.create_batches(
             document,
             batch_size=batch_size,
-            use_context=is_docx,
+            use_context=use_paragraph_context,
         )
 
         translated_document = document
@@ -90,7 +90,7 @@ class TranslationPipeline:
         target_language = document.metadata.target_language or "he"
 
         for batch in batches:
-            if is_docx and len(batch.items) == 1:
+            if use_paragraph_context and len(batch.items) == 1:
                 block_id, block_text = next(iter(batch.items.items()))
                 updates = self._llm.translate_docx_block(
                     block_id=block_id,

@@ -5,6 +5,7 @@ from pathlib import Path
 from core.exceptions import UnsupportedFormatError
 from handlers.base import AbstractDocumentHandler
 from handlers.docx_handler import DocxHandler
+from handlers.pdf_handler import PdfHandler
 from handlers.spreadsheet_handler import SpreadsheetHandler
 
 
@@ -14,6 +15,7 @@ class HandlerFactory:
     _handlers: list[type[AbstractDocumentHandler]] = [
         DocxHandler,
         SpreadsheetHandler,
+        PdfHandler,
     ]
 
     @classmethod

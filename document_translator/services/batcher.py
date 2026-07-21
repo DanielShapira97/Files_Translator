@@ -35,5 +35,10 @@ class TranslationBatcher:
         return batches
 
     @staticmethod
-    def is_docx_style(document: DocumentJSON) -> bool:
-        return document.metadata.file_type == "docx"
+    def uses_paragraph_context(document: DocumentJSON) -> bool:
+        """Whether blocks should batch one-at-a-time with surrounding-paragraph context.
+
+        True for prose-like formats (docx, pdf); false for cell-grid formats
+        (spreadsheets), which batch many cells together with no context.
+        """
+        return document.metadata.file_type in {"docx", "pdf"}

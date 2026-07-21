@@ -14,7 +14,7 @@ def create_app() -> FastAPI:
 
     app = FastAPI(
         title="Document Translator API",
-        description="On-premise document translation service for DOCX, XLSX, and CSV files.",
+        description="On-premise document translation service for DOCX, XLSX, CSV, and PDF files.",
         version="1.0.0",
     )
     app.add_middleware(
